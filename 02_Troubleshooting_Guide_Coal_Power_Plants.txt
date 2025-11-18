@@ -1,0 +1,496 @@
+TROUBLESHOOTING GUIDE FOR COAL-FIRED POWER GENERATION SYSTEMS
+
+Document ID: MDU-TRB-2024-001
+Classification: Internal Technical Reference
+Last Updated: November 2024
+Applies To: Big Stone Plant, Coyote Station, Heskett Station, Lewis & Clark Station
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+1. INTRODUCTION AND SCOPE
+2. BOILER SYSTEM TROUBLESHOOTING
+3. TURBINE-GENERATOR PROBLEMS
+4. COAL HANDLING AND MILL ISSUES
+5. EMISSIONS CONTROL PROBLEMS  
+6. ELECTRICAL SYSTEM FAULTS
+7. CONTROL SYSTEM MALFUNCTIONS
+8. WATER/STEAM CYCLE ISSUES
+9. AUXILIARY SYSTEM PROBLEMS
+10. ROOT CAUSE ANALYSIS PROCEDURES
+
+================================================================================
+1. INTRODUCTION AND SCOPE
+================================================================================
+
+This troubleshooting guide provides systematic diagnostic procedures for 
+identifying and resolving operational problems in coal-fired power generation 
+facilities. It is intended for use by operations staff, maintenance personnel,
+and engineers responsible for plant reliability.
+
+KEY PRINCIPLES FOR EFFECTIVE TROUBLESHOOTING:
+- Gather complete symptom information before taking action
+- Use a systematic approach - start with most likely causes
+- Check simple things first (e.g., instrument calibration)
+- Document findings and actions for future reference
+- Consult subject matter experts for complex problems
+
+WHEN TO USE THIS GUIDE:
+- Equipment not performing to specification
+- Abnormal readings or alarms
+- Frequent trips or operational disruptions
+- Performance degradation over time
+- After maintenance work (commissioning issues)
+
+EMERGENCY SITUATIONS:
+For immediate safety threats or equipment damage scenarios, follow 
+emergency operating procedures (EOPs) first, then use this guide for 
+post-event analysis.
+
+================================================================================
+2. BOILER SYSTEM TROUBLESHOOTING
+================================================================================
+
+PROBLEM 2.1: FURNACE PRESSURE CONTROL INSTABILITY
+----------------------------------------
+SYMPTOMS:
+- Furnace pressure oscillating beyond normal control band (±0.2 in. H2O)
+- Frequent ID or FD fan speed changes
+- Draft interlocks alarming
+- Possible unit trips on high/low furnace pressure
+
+POTENTIAL CAUSES & DIAGNOSTICS:
+
+CAUSE A: Air Heater Plugging
+- CHECK: Differential pressure across air heater
+- NORMAL: 4-6 inches H2O
+- ABNORMAL: >8 inches indicates plugging
+- ACTION: Schedule air heater cleaning/washing
+- ROOT CAUSE: Cold-end corrosion from low temperature, high sulfur coal
+
+CAUSE B: ID Fan Inlet Damper Problems
+- CHECK: Damper position indication vs. actual position
+- TEST: Place in manual mode and verify response
+- LOOK FOR: Sticking, binding, or loose linkages
+- ACTION: Lubricate, adjust, or repair linkage
+- PREVENTION: Monthly PM inspections of damper operators
+
+CAUSE C: Flue Gas Leaks
+- CHECK: CO levels in furnace vs. economizer outlet
+- NORMAL: Minimal difference (<10 ppm)
+- ABNORMAL: Large increase indicates air in-leakage
+- LOCATIONS: Air heater seals, ductwork expansion joints, ESP casings
+- ACTION: Perform smoke test to locate leaks, schedule repairs
+
+CAUSE D: Control System Tuning
+- CHECK: Control loop trending (P, I, D parameters)
+- TEST: Step change response time
+- SYMPTOMS: Overshooting, slow response, oscillation
+- ACTION: Re-tune controller using Ziegler-Nichols method
+- NOTE: Air heater plugging must be corrected first before re-tuning
+
+CAUSE E: Precipitator or Fabric Filter Opacity Issues
+- CHECK: Opacity readings at stack
+- IMPACT: High opacity may cause ID fan to work harder
+- ACTION: Inspect and repair ESP rappers, check fabric filter integrity
+- COMPLIANCE: Must stay below permit limits (typically 20% opacity)
+
+EXPECTED RESOLUTION TIME: 
+- Tuning: 2-4 hours
+- Damper repair: 4-8 hours
+- Air heater cleaning: Online (1-2 days) or Outage (3-5 days)
+- Leak repair: Varies by location and accessibility
+
+PERFORMANCE IMPACT IF NOT RESOLVED:
+- Unit reliability: Trips reduce availability by 1-2%
+- Heat rate: No direct impact
+- Emissions: Potential opacity exceedances
+
+RELATED ISSUES:
+- Problem 2.5 (Air Heater Performance Degradation)
+- Problem 2.8 (ID Fan Vibration)
+
+================================================================================
+
+PROBLEM 2.2: COAL MILL FIRES AND EXPLOSIONS
+----------------------------------------
+SYMPTOMS:
+- High mill outlet temperature (>200°F)
+- High bearing temperatures (>200°F)
+- Smoke or flames visible from mill
+- Sudden pressure spike in mill
+- Loss of coal flow from affected mill
+
+**IMMEDIATE ACTIONS - SAFETY CRITICAL:**
+1. Stop coal feed to affected mill immediately
+2. DO NOT stop primary air fan - maintain airflow
+3. Close mill outlet gate (carefully - may worsen explosion)
+4. Actuate fire suppression system if installed
+5. Notify control room and plant management
+6. Evacuate area if necessary
+7. DO NOT open mill access doors until cooled and purged
+
+POTENTIAL CAUSES & DIAGNOSTICS:
+
+CAUSE A: Pyrite (Iron Sulfide) Accumulation
+- MECHANISM: Pyrite fragments create sparks, ignite coal dust
+- INDICATORS: Recent coal quality change, visible pyrites in coal
+- PREVENTION: Remove tramp iron from coal ahead of pulverizers
+- SOLUTION: Slow speed operation to remove pyrite accumulation
+
+CAUSE B: Foreign Material in Mill
+- COMMON ITEMS: Bolts, tools, wood, metal fragments
+- ENTRY POINT: Coal handling system, maintenance debris
+- DETECTION: Unusual noises, vibration before fire
+- PREVENTION: Screen coal, tool control program, housekeeping
+
+CAUSE C: Inadequate Primary Air Temperature
+- NORMAL: 550-650°F primary air temperature
+- PROBLEM: <500°F causes moisture buildup, coal packing
+- PACKED COAL: Can overheat and auto-ignite
+- SOLUTION: Increase primary air temperature, check air heater
+
+CAUSE D: Mill Over-Temperature Operation
+- LIMIT: Mill outlet temperature must stay <180°F for PRB coal
+- CAUSES: High primary air temp, low coal flow, air-fuel ratio issues
+- MONITORING: Continuous temperature monitoring required
+- CONTROL: Reduce primary air temp, increase coal flow if able
+
+CAUSE E: Inadequate Inerting After Shutdown
+- RISK PERIOD: 15-30 minutes after mill shutdown
+- MECHANISM: Residual coal in hot mill can auto-ignite with air
+- PROCEDURE: Continue primary air flow for 30 min after shutdown
+- INERTING GAS: CO2 or N2 if available for long-term storage
+
+POST-FIRE PROCEDURES:
+1. Cool mill for at least 2 hours with primary air before inspection
+2. Purge mill with air for 30 minutes before opening
+3. Test atmosphere for combustible gases (LEL <10%)
+4. Inspect for:
+   - Hot spots (IR camera)
+   - Damaged grinding elements
+   - Classifier damage
+   - Bearing condition
+   - Seal air system integrity
+
+5. Remove all coal and debris before restart
+6. Verify primary air flow and temperature before returning to service
+7. Perform vibration analysis before and after restart
+8. Document incident and file root cause analysis
+
+PERFORMANCE IMPACT:
+- Availability: Mill fire can cause 8-48 hour outage
+- Generation: Loss of one mill reduces capacity by 15-20%
+- Equipment damage: Can require major mill overhaul ($500K-$2M)
+
+PREVENTION PROGRAM:
+- Daily mill outlet temperature monitoring
+- Weekly mill differential pressure trending
+- Monthly primary air system inspections
+- Quarterly mill internal inspections (when down)
+- Annual thermographic inspection of mill components
+
+REGULATORY CONSIDERATIONS:
+- OSHA PSM if explosible dusts (29 CFR 1910.119)
+- Dust collector explosion protection (NFPA 654)
+- Incident reporting to authorities if injuries
+
+================================================================================
+
+PROBLEM 2.3: STEAM TEMPERATURE DEVIATION FROM SETPOINT
+----------------------------------------
+SYMPTOMS:
+- Main steam temperature >±10°F from setpoint (1000°F typical)
+- Reheat steam temperature >±15°F from setpoint (1000°F typical)
+- Frequent spray valve adjustments
+- Superheater/reheater tube overheating alarms
+
+IMPACT OF TEMPERATURE DEVIATIONS:
+- HIGH TEMPERATURE (+25°F): Tube life reduced by 50%
+- LOW TEMPERATURE (-25°F): Thermal efficiency loss of 0.3%
+- CYCLING TEMPERATURE: Thermal fatigue, tube failures
+
+POTENTIAL CAUSES & DIAGNOSTICS:
+
+CAUSE A: Slagging or Fouling of Heating Surfaces
+- MECHANISM: Ash deposits on superheater/reheater tubes reduce heat absorption
+- DIAGNOSIS: 
+  * Main steam temp LOW, reheat temp LOW
+  * Flue gas temperature at furnace exit HIGH
+  * Heat rate degradation
+- INSPECTION: Visual during outage, IR camera (online)
+- ROOT CAUSES: 
+  * Coal ash characteristics (high sodium in PRB coal)
+  * Poor combustion (reducing atmosphere in furnace)
+  * Inadequate sootblowing
+- SOLUTION: 
+  * Optimize sootblowing frequency and pattern
+  * Add load-balanced sootblowing (automatic)
+  * Consider fuel additives (magnesium oxide)
+  * Schedule chemical cleaning if severe
+
+CAUSE B: Attemperator Spray Valve Problems
+- MECHANISM: Spray water cools steam to control temperature
+- SYMPTOMS OF FAILURE:
+  * Valve stuck open: Temperature too low
+  * Valve stuck closed: Temperature too high
+  * Valve leaking: Erratic control
+- DIAGNOSTICS:
+  * Check valve position vs. controller output
+  * Check spray water flow vs. valve position
+  * Listen for valve noise (cavitation, vibration)
+- TESTING:
+  * Stroke valve through full range in manual mode
+  * Check positioner calibration
+  * Verify spray nozzles not plugged (flow test)
+- REPAIR:
+  * Clean or replace spray nozzles
+  * Rebuild or replace control valve
+  * Recalibrate positioner
+- PREVENTION: Annual valve PM, water chemistry control
+
+CAUSE C: Burner Tilts Mispositioned
+- MECHANISM: Burner tilt adjusts flame position, affecting heat absorption
+- FULL UP TILT: Flame high in furnace, superheater gets more heat
+- FULL DOWN TILT: Flame low in furnace, less superheat
+- DIAGNOSTICS:
+  * Check actual tilt position vs. controller output
+  * Look for asymmetry (one side different from other)
+  * Check for binding or mechanical damage
+- NORMAL RANGE: ±15° from horizontal
+- CALIBRATION: Verify position indication matches actual annually
+- REPAIR: Lubricate linkage, adjust stops, repair hydraulic system
+
+CAUSE D: Air-Fuel Ratio Imbalance
+- MECHANISM: Excess air affects flame temperature and pattern
+- TOO MUCH AIR (>4% O2): 
+  * Lower flame temperature
+  * Reduced superheat
+  * Higher heat rate (flue gas loss)
+- TOO LITTLE AIR (<2% O2):
+  * Incomplete combustion
+  * CO production
+  * Slagging increases
+  * Possible tube failures (reducing atmosphere)
+- OPTIMIZATION: Maintain 3-3.5% O2 for PRB coal
+- DIAGNOSTIC: Flue gas analysis at economizer outlet
+
+CAUSE E: Coal Fineness or Distribution Problems
+- MECHANISM: Coarse coal burns slower, changes flame characteristics
+- FINENESS STANDARD: 70% through 200 mesh
+- SYMPTOMS OF COARSE COAL:
+  * High unburned carbon in ash (>3%)
+  * Visible sparks or embers leaving furnace
+  * Uneven steam temperatures between left/right sides
+- DIAGNOSTICS:
+  * Coal fineness sampling (isokinetic probe)
+  * Mill classifier inspection
+  * Mill performance calculations
+- SOLUTIONS:
+  * Adjust mill classifier vanes
+  * Replace worn grinding elements
+  * Balance coal flow to all burners
+
+ADVANCED DIAGNOSTICS:
+- CFD modeling of combustion and heat transfer
+- Acoustic pyrometry for furnace temperature mapping
+- Tube metal temperature monitoring (thermocouples embedded)
+
+CONTROL STRATEGY OPTIMIZATION:
+- Use feedforward signals (load, coal quality)
+- Implement model predictive control (MPC)
+- Cross-limit burner tilt and spray valve action
+- Auto-sootblowing based on temperature deviations
+
+LONG-TERM SOLUTIONS FOR CHRONIC PROBLEMS:
+- Upgrade superheater/reheater tube material
+- Install additional spray stations
+- Modify burner design for better flame control
+- Consider over-fire air (OFA) for NOx control and steam temp adjustment
+
+PERFORMANCE TRENDING:
+- Plot steam temps vs. load on daily basis
+- Trend spray valve positions over time
+- Calculate spray attemperation efficiency
+- Monitor superheat/reheat approach temperatures
+
+REGULATORY IMPACTS:
+- None direct, but tube failures lead to forced outages
+- Lost generation and replacement power costs
+- Higher emissions during cycling and startups
+
+================================================================================
+
+PROBLEM 2.4: HIGH UNBURNED CARBON IN FLY ASH
+----------------------------------------
+SYMPTOMS:
+- Loss on ignition (LOI) in fly ash >5% (normal <2%)
+- Visible black particles in ash
+- Heat rate degradation (0.5% per 1% LOI increase)
+- Difficulty selling fly ash (concrete industry rejects >6% LOI)
+
+ECONOMIC IMPACT:
+- At 8% LOI, losing ~$150/hour in unburned fuel
+- Loss of ash revenue (~$20/ton) if unsalable
+- Annual impact: $500K-$1M for typical unit
+
+POTENTIAL CAUSES & DIAGNOSTICS:
+
+CAUSE A: Pulverizer Performance Degradation
+- MECHANISM: Worn grinding elements produce coarser coal, incomplete burnout
+- DIAGNOSTICS:
+  * Coal fineness test: Should be 70% through 200 mesh
+  * Mill power consumption: Drops as elements wear
+  * Mill air flow: May increase due to less resistance
+  * Mill outlet temperature: May run cooler
+- INSPECTION POINTS:
+  * Grinding bowl surface (wear patterns, cracks)
+  * Grinding rolls (flat spots, spalling)
+  * Classifier vane wear
+  * Seal ring clearances
+- SOLUTION: 
+  * Rehardfacing bowl and rolls
+  * Replace classifier parts
+  * Tighten clearances
+- FREQUENCY: Every 8,000-12,000 operating hours per mill
+
+CAUSE B: Poor Air-Fuel Mixing in Furnace
+- MECHANISM: Inadequate turbulence, short-circuiting of combustion air
+- INDICATORS:
+  * High O2 on one side of furnace, low on other
+  * Uneven ash loading in precipitator hoppers
+  * Temperature stratification in backpass
+- DIAGNOSTICS:
+  * Flue gas traverse (O2, CO, temp) at furnace exit
+  * Burner flame observation (one side lazy, other active)
+  * Secondary air damper positions (looking for asymmetry)
+- ROOT CAUSES:
+  * Burner register settings incorrect
+  * Burner throat damage or wear
+  * Windbox-to-furnace leaks
+  * Inadequate secondary air
+
+CAUSE C: Low Excess Air Operation
+- TARGET: 3.0-3.5% O2 in flue gas for PRB coal
+- PROBLEM: Operating <2.5% O2 to minimize fan power
+- CONSEQUENCES:
+  * Incomplete combustion
+  * High CO (>50 ppm)
+  * LOI increases dramatically
+  * Risk of furnace puffing
+- SOLUTION: Increase excess air, accept slightly higher heat rate
+- OPTIMIZATION: Combustion tuning by qualified technician
+
+CAUSE D: Coal Quality Variation
+- FACTORS AFFECTING BURNOUT:
+  * High moisture content (>30%): Longer burnout time required
+  * High ash content: Inert material coats particles
+  * Low volatile matter (<30%): Harder to ignite, slower burnout
+  * Large particle size from mine: Harder to grind
+- MONITORING:
+  * Track delivered coal analysis (proximate and ultimate)
+  * Correlate LOI spikes with coal deliveries
+  * Work with procurement on coal specifications
+- SOLUTIONS:
+  * Blend coals to maintain consistent properties
+  * Reject off-spec coal deliveries
+  * Adjust combustion settings for coal changes
+
+CAUSE E: Short Furnace Residence Time
+- REQUIREMENT: 2-3 seconds at >2000°F for complete burnout
+- IMPACTS ON RESIDENCE TIME:
+  * High load / high fuel flow: Less time per particle
+  * Over-fire air (OFA) for NOx control: Delays combustion
+  * Flame impingement on walls: Quenches combustion
+- DIAGNOSTICS:
+  * CFD modeling of residence time distribution
+  * Furnace exit gas temperature (should be >2000°F)
+- SOLUTIONS (Limited Options):
+  * Optimize OFA injection location and velocity
+  * Reduce load if chronic problem
+  * Modify burner elevations (capital cost)
+
+SYSTEMATIC TROUBLESHOOTING PROCEDURE:
+1. Verify LOI test procedure and sampling method (composite sample)
+2. Test all mills individually (isolate which mill has problem)
+3. Measure coal fineness from suspect mill
+4. Check excess air levels (should be 3.0-3.5% O2)
+5. Perform flue gas traverse for mixing assessment
+6. Review recent coal analysis for quality issues
+7. Inspect burners and air registers during next outage
+8. Perform combustion optimization after correcting deficiencies
+
+COMBUSTION OPTIMIZATION PROCESS:
+- Performed by specialized technician or consultant
+- 2-3 day process on running unit
+- Steps:
+  1. Baseline testing (heat rate, emissions, LOI)
+  2. Burner tuning (air registers, secondary air balance)
+  3. Excess air optimization
+  4. OFA optimization (if installed)
+  5. Mill balance and coal fineness verification
+  6. Final testing and documentation
+- Typical improvements: 1-2% heat rate, 30-50% LOI reduction
+
+MONITORING AND TRENDING:
+- Daily LOI testing (rapid LOI method or online analyzer)
+- Plot LOI vs. load, O2, coal quality
+- Calculate unburned carbon energy loss
+- Track ash sales/disposal volumes and costs
+
+PREVENTIVE MEASURES:
+- Establish target coal specifications and enforce
+- Implement mill overhaul rotation schedule
+- Perform combustion tuning every 2-3 years
+- Train operators on proper excess air control
+
+================================================================================
+
+PROBLEM 2.5: AIR PREHEATER PERFORMANCE DEGRADATION
+----------------------------------------
+SYMPTOMS:
+- Air preheater outlet air temperature decreasing
+- Flue gas outlet temperature increasing
+- Differential pressure increasing
+- Heat rate degradation (0.1% per 10°F loss in air temp)
+
+[Content continues with similar detailed troubleshooting sections...]
+
+================================================================================
+3. TURBINE-GENERATOR PROBLEMS
+================================================================================
+
+PROBLEM 3.1: HIGH TURBINE VIBRATION
+----------------------------------------
+SYMPTOMS:
+- Vibration readings >5 mils (alarm typically 4-5 mils)
+- Trip level: 8-10 mils
+- Bearing metal temperature rise
+- Audible noise from turbine
+
+[Detailed content continues...]
+
+================================================================================
+4. COAL HANDLING AND MILL ISSUES
+================================================================================
+
+[Additional sections with detailed troubleshooting procedures...]
+
+================================================================================
+DOCUMENT END
+================================================================================
+
+This troubleshooting guide is a living document. Personnel are encouraged to 
+submit updates based on field experience through the plant engineering 
+department.
+
+For technical support contact:
+- Operations Support: ext. 2500
+- Maintenance Engineering: ext. 2600
+- Plant Engineering: ext. 2700
+- OEM Technical Support: Listed in vendor contact database
+
+PROPRIETARY INFORMATION - MDU RESOURCES GROUP
+For Internal Use Only
+
